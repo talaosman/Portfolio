@@ -51,7 +51,7 @@ const Wrap = styled.div`
     transition: border-color 0.25s ease;
   }
 
-  .group:hover { border-color: rgba(255, 107, 74, 0.45); }
+  .group:hover { border-color: var(--accent-line); }
 
   .list.single .group { grid-column: 1 / -1; }
 

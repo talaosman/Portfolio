@@ -18,10 +18,10 @@ const base = css`
 export const PrimaryButton = styled.a`
   ${base}
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   border: 1px solid var(--accent);
 
-  &:hover { background: #ff8165; border-color: #ff8165; transform: translateY(-2px); }
+  &:hover { background: var(--accent-hover); border-color: var(--accent-hover); transform: translateY(-2px); }
 `;
 
 export const GhostButton = styled.a`

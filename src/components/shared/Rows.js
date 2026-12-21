@@ -33,7 +33,7 @@ export const RowList = styled(motion.ol)`
     transition: border-color 0.25s ease, background 0.25s ease;
   }
 
-  .row:hover { border-color: rgba(255, 107, 74, 0.45); }
+  .row:hover { border-color: var(--accent-line); }
 
   .row::before {
     content: "";
@@ -99,7 +99,7 @@ export const RowList = styled(motion.ol)`
       background: var(--accent-soft);
       font-size: 0.78rem;
       font-weight: 500;
-      color: #ff9a82;
+      color: var(--accent);
     }
   }
 

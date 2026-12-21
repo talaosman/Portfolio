@@ -14,7 +14,7 @@ const Bar = styled.nav`
   align-items: center;
   justify-content: space-between;
   padding: ${({ $scrolled }) => ($scrolled ? "0.9rem 2rem" : "1.5rem 2rem")};
-  background: ${({ $scrolled }) => ($scrolled ? "rgba(18,28,39,0.9)" : "transparent")};
+  background: ${({ $scrolled }) => ($scrolled ? "rgba(21,20,19,0.9)" : "transparent")};
   backdrop-filter: ${({ $scrolled }) => ($scrolled ? "blur(14px)" : "none")};
   border-bottom: 1px solid ${({ $scrolled }) => ($scrolled ? "var(--border)" : "transparent")};
   transition: padding 0.3s ease, background 0.3s ease, border-color 0.3s ease;

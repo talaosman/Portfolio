@@ -122,7 +122,7 @@ const ProjectsSection = styled.div`
     transition: color 0.3s ease;
   }
 
-  .row:hover { border-color: rgba(255, 107, 74, 0.45); }
+  .row:hover { border-color: var(--accent-line); }
   .row:hover .num { color: var(--accent); }
 
   h3 {

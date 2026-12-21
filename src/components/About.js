@@ -87,7 +87,7 @@ const Body = styled(motion.div)`
     border: 1px solid var(--border);
     transition: border-color 0.25s ease;
 
-    &:hover { border-color: rgba(255, 107, 74, 0.45); }
+    &:hover { border-color: var(--accent-line); }
 
     strong {
       display: block;

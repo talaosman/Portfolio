@@ -3,22 +3,25 @@ import { createGlobalStyle } from "styled-components";
 
 const GlobalStyle = createGlobalStyle`
   :root {
-    /* Deep navy surfaces with a coral accent. */
-    --bg: #121c27;
-    --bg-alt: #16212d;
-    --surface: #1a2734;
-    --surface-hover: #203041;
-    --border: rgba(255, 255, 255, 0.08);
-    --border-strong: rgba(255, 255, 255, 0.16);
+    /* Warm charcoal surfaces, soft ivory text, muted champagne accent. */
+    --bg: #151413;
+    --bg-alt: #1a1917;
+    --surface: #201e1c;
+    --surface-hover: #292623;
+    --border: rgba(244, 235, 220, 0.08);
+    --border-strong: rgba(244, 235, 220, 0.17);
 
-    --text: #ffffff;
-    --text-muted: #a4b0bd;
-    --text-faint: #6f7d8c;
+    --text: #f4efe7;
+    --text-muted: #b5ad9f;
+    --text-faint: #7f786c;
 
-    --accent: #ff6b4a;
-    --accent-soft: rgba(255, 107, 74, 0.14);
-    --accent-2: #ff6b4a;
-    --accent-2-soft: rgba(255, 107, 74, 0.14);
+    --accent: #d2b48c;
+    --accent-hover: #e1c8a5;
+    --accent-soft: rgba(210, 180, 140, 0.12);
+    --accent-line: rgba(210, 180, 140, 0.42);
+    --on-accent: #1a1612;
+    --accent-2: #d2b48c;
+    --accent-2-soft: rgba(210, 180, 140, 0.12);
 
     /* Typography */
     --font-heading: "Poppins", "Segoe UI", system-ui, sans-serif;

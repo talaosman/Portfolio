@@ -36,7 +36,7 @@ const Layout = styled(motion.div)`
     border: 1px solid var(--border);
     transition: border-color 0.25s ease;
 
-    &:hover { border-color: rgba(255, 107, 74, 0.45); }
+    &:hover { border-color: var(--accent-line); }
 
     .ico {
       flex-shrink: 0;
@@ -118,7 +118,7 @@ const Layout = styled(motion.div)`
     padding: 0.9rem 1.4rem;
     border: 1px solid var(--accent);
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     font-family: var(--font-heading);
     font-weight: 500;
     cursor: pointer;
@@ -126,7 +126,7 @@ const Layout = styled(motion.div)`
     font-size: 0.92rem;
     transition: background 0.2s ease;
 
-    &:hover { background: #ff8165; border-color: #ff8165; }
+    &:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
   }
 
   .note {
