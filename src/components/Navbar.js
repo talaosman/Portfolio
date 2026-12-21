@@ -2,16 +2,7 @@ import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaBars, FaTimes } from "react-icons/fa";
-
-const links = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#skills", label: "Skills" },
-  { href: "#volunteer", label: "Volunteer" },
-  { href: "#contact", label: "Contact" },
-];
+import { HOME, SECTIONS } from "../sections";
 
 const Bar = styled.nav`
   position: fixed;
@@ -22,8 +13,8 @@ const Bar = styled.nav`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: ${({ $scrolled }) => ($scrolled ? "0.9rem 2rem" : "1.4rem 2rem")};
-  background: ${({ $scrolled }) => ($scrolled ? "rgba(10,10,15,0.85)" : "transparent")};
+  padding: ${({ $scrolled }) => ($scrolled ? "0.9rem 2rem" : "1.5rem 2rem")};
+  background: ${({ $scrolled }) => ($scrolled ? "rgba(18,28,39,0.9)" : "transparent")};
   backdrop-filter: ${({ $scrolled }) => ($scrolled ? "blur(14px)" : "none")};
   border-bottom: 1px solid ${({ $scrolled }) => ($scrolled ? "var(--border)" : "transparent")};
   transition: padding 0.3s ease, background 0.3s ease, border-color 0.3s ease;
@@ -37,50 +28,51 @@ const Bar = styled.nav`
   `}
 
   .logo {
+    position: relative;
+    z-index: 101;
     font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 1.15rem;
-    letter-spacing: 0.02em;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
     color: var(--text);
-
-    span { color: var(--accent); }
   }
 
   .links {
     display: flex;
     align-items: center;
-    gap: 2.1rem;
+    gap: 2rem;
   }
 
   .links a {
     position: relative;
-    font-size: 0.92rem;
+    padding: 0.4rem 0;
+    font-size: 0.8rem;
     font-weight: 500;
+    letter-spacing: 0.02em;
     color: var(--text-muted);
     transition: color 0.2s ease;
 
-    &::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -6px;
-      height: 2px;
-      width: 0;
-      background: var(--accent);
-      transition: width 0.2s ease;
-    }
-
     &:hover { color: var(--text); }
 
-    &.active {
-      color: var(--accent);
-      &::after { width: 100%; }
-    }
+    &[aria-current="page"] { color: var(--text); }
+  }
+
+  .links { gap: 2.2rem; }
+
+  /* Sliding underline under the active link. */
+  .pill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 2px;
+    background: var(--accent);
   }
 
   .menu-btn {
     display: none;
     position: relative;
+    z-index: 101;
     width: 40px;
     height: 40px;
     align-items: center;
@@ -98,7 +90,9 @@ const Bar = styled.nav`
     display: flex;
   }
 
-  @media (max-width: 800px) {
+  @media (max-width: 980px) {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
     .links { display: none; }
     .menu-btn { display: flex; }
   }
@@ -107,52 +101,53 @@ const Bar = styled.nav`
 const MobilePanel = styled(motion.div)`
   position: fixed;
   inset: 0;
-  top: 0;
   z-index: 99;
   background: var(--bg);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2.2rem;
+  gap: 0.4rem;
+  padding: 5rem 1.5rem 2rem;
+  overflow-y: auto;
 
   a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding: 0.55rem 1.2rem;
     font-family: var(--font-heading);
-    font-size: 1.6rem;
+    font-size: 1.8rem;
     font-weight: 600;
-    color: var(--text);
+    color: var(--text-muted);
+    transition: color 0.2s ease;
 
-    &.active { color: var(--accent); }
+    small {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--text-faint);
+    }
+
+    &[aria-current="page"] { color: var(--text); small { color: var(--accent); } }
   }
 `;
 
-const Navbar = () => {
+const mobileItem = {
+  hidden: { opacity: 0, y: 14 },
+  show: { opacity: 1, y: 0 },
+};
+
+const Navbar = ({ active }) => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("home");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const sections = links
-      .map((l) => document.getElementById(l.href.slice(1)))
-      .filter(Boolean);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
-    );
-
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
   }, []);
 
   // Lock page scroll behind the open menu, close it on Escape, and
@@ -160,7 +155,7 @@ const Navbar = () => {
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (e) => e.key === "Escape" && setOpen(false);
-    const onResize = () => window.innerWidth > 800 && setOpen(false);
+    const onResize = () => window.innerWidth > 980 && setOpen(false);
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
@@ -171,23 +166,27 @@ const Navbar = () => {
     };
   }, [open]);
 
-  const handleClick = () => setOpen(false);
+  const close = () => setOpen(false);
+  const current = (id) => (active === id ? "page" : undefined);
 
   return (
     <>
-      <Bar $scrolled={scrolled} $open={open}>
-        <a href="#home" className="logo" onClick={handleClick}>
-          Tala<span>.</span>Osman
+      <Bar $scrolled={scrolled} $open={open} aria-label="Main">
+        <a href="#home" className="logo" onClick={close} aria-current={current(HOME.id)}>
+          Tala Osman
         </a>
 
         <div className="links">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className={active === l.href.slice(1) ? "active" : ""}
-            >
-              {l.label}
+          {SECTIONS.map((s) => (
+            <a key={s.id} href={`#${s.id}`} aria-current={current(s.id)}>
+              {active === s.id && (
+                <motion.span
+                  className="pill"
+                  layoutId="nav-pill"
+                  transition={{ type: "spring", stiffness: 500, damping: 40 }}
+                />
+              )}
+              {s.label}
             </a>
           ))}
         </div>
@@ -218,19 +217,20 @@ const Navbar = () => {
         {open && (
           <MobilePanel
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            animate={{ opacity: 1, transition: { duration: 0.25, staggerChildren: 0.04, delayChildren: 0.05 } }}
+            exit={{ opacity: 0, transition: { duration: 0.2 } }}
           >
-            {links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={handleClick}
-                className={active === l.href.slice(1) ? "active" : ""}
+            {[HOME, ...SECTIONS].map((s, i) => (
+              <motion.a
+                key={s.id}
+                href={`#${s.id}`}
+                onClick={close}
+                aria-current={current(s.id)}
+                variants={mobileItem}
               >
-                {l.label}
-              </a>
+                <small>{String(i).padStart(2, "0")}</small>
+                {s.label}
+              </motion.a>
             ))}
           </MobilePanel>
         )}

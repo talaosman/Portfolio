@@ -3,35 +3,33 @@ import { createGlobalStyle } from "styled-components";
 
 const GlobalStyle = createGlobalStyle`
   :root {
-    /* Color tokens */
-    --bg: #0a0a0f;
-    --bg-alt: #0d0e16;
-    --surface: #12141c;
-    --surface-hover: #171a24;
+    /* Deep navy surfaces with a coral accent. */
+    --bg: #121c27;
+    --bg-alt: #16212d;
+    --surface: #1a2734;
+    --surface-hover: #203041;
     --border: rgba(255, 255, 255, 0.08);
     --border-strong: rgba(255, 255, 255, 0.16);
 
-    --text: #f2f3f5;
-    --text-muted: #9aa1b0;
-    --text-faint: #6b7280;
+    --text: #ffffff;
+    --text-muted: #a4b0bd;
+    --text-faint: #6f7d8c;
 
-    --accent: #7c6fef;
-    --accent-soft: rgba(124, 111, 239, 0.14);
-    --accent-2: #34e0a1;
-    --accent-2-soft: rgba(52, 224, 161, 0.14);
-
-    --danger: #ef4444;
+    --accent: #ff6b4a;
+    --accent-soft: rgba(255, 107, 74, 0.14);
+    --accent-2: #ff6b4a;
+    --accent-2-soft: rgba(255, 107, 74, 0.14);
 
     /* Typography */
-    --font-heading: "Space Grotesk", "Segoe UI", sans-serif;
-    --font-body: "Inter", "Segoe UI", sans-serif;
-    --font-mono: "JetBrains Mono", "Courier New", monospace;
+    --font-heading: "Poppins", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "Inter", "Segoe UI", system-ui, sans-serif;
 
     /* Spacing / radius */
-    --radius-sm: 8px;
-    --radius-md: 14px;
-    --radius-lg: 22px;
-    --section-max: 1150px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 14px;
+    --section-max: 1120px;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -42,7 +40,7 @@ const GlobalStyle = createGlobalStyle`
     font-family: var(--font-body);
     background: var(--bg);
     color: var(--text);
-    line-height: 1.65;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -67,24 +65,11 @@ const GlobalStyle = createGlobalStyle`
     border-radius: 4px;
   }
 
-  /* Glassmorphism utility */
-  .glass {
-    background: var(--surface);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border);
-  }
-
-  /* Stop wide content (e.g. carousel tracks) from adding a right-side
-     gutter and horizontal scroll on mobile. */
+  /* Never let wide content add a horizontal scrollbar on mobile. */
   @media (max-width: 800px) {
     html, body {
       max-width: 100%;
       overflow-x: hidden;
-    }
-
-    .slick-slider {
-      min-width: 0;
-      max-width: 100%;
     }
   }
 

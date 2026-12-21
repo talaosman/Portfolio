@@ -17,19 +17,6 @@ const Screen = styled(motion.div)`
   background: var(--bg);
   overflow: hidden;
 
-  /* Same soft accent glow as the hero, so the hand-off feels seamless. */
-  &::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 70vmin;
-    height: 70vmin;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
   .content {
     position: relative;
     display: flex;
@@ -74,13 +61,10 @@ const Screen = styled(motion.div)`
   h1 {
     font-family: var(--font-heading);
     font-size: clamp(1.9rem, 6vw, 2.6rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-weight: 500;
+    letter-spacing: -0.01em;
     line-height: 1.1;
-    background: linear-gradient(135deg, #ffffff 40%, var(--accent) 120%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text);
     margin-bottom: 0.7rem;
   }
 
@@ -112,7 +96,7 @@ const Screen = styled(motion.div)`
     position: absolute;
     inset: 0;
     transform-origin: left center;
-    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    background: var(--accent);
   }
 
   .pct {

@@ -5,39 +5,30 @@ const base = css`
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  padding: 0.85rem 1.7rem;
-  border-radius: 50px;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.95rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
   cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
-
-  &:hover {
-    transform: translateY(-3px);
-  }
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 `;
 
 export const PrimaryButton = styled.a`
   ${base}
   background: var(--accent);
-  color: #08080c;
+  color: #fff;
   border: 1px solid var(--accent);
 
-  &:hover {
-    box-shadow: 0 0 24px var(--accent-soft);
-    background: #8f84f3;
-  }
+  &:hover { background: #ff8165; border-color: #ff8165; transform: translateY(-2px); }
 `;
 
 export const GhostButton = styled.a`
   ${base}
   background: transparent;
   color: var(--text);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--accent);
 
-  &:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
+  &:hover { background: var(--accent-soft); transform: translateY(-2px); }
 `;

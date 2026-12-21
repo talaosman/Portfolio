@@ -2,13 +2,9 @@ import React, { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
 import { motion } from "framer-motion";
 import { FiArrowUpRight, FiGithub, FiArrowLeft, FiArrowRight } from "react-icons/fi";
-import SectionHeading from "./shared/SectionHeading";
+import Page from "./shared/Page";
 
-const ProjectsSection = styled.section`
-  padding: 7rem 1.5rem;
-  max-width: 980px;
-  margin: 0 auto;
-
+const ProjectsSection = styled.div`
   /* Pages of three rows sit side by side; native horizontal scrolling
      with snap gives swipe/trackpad support for free. */
   .pager {
@@ -27,7 +23,9 @@ const ProjectsSection = styled.section`
     flex: 0 0 100%;
     scroll-snap-align: start;
     list-style: none;
-    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
   }
 
   .controls {
@@ -36,7 +34,7 @@ const ProjectsSection = styled.section`
     justify-content: space-between;
     gap: 1rem;
     margin-top: 2rem;
-    padding: 0 1.25rem;
+    padding: 0;
   }
 
   .count {
@@ -78,7 +76,7 @@ const ProjectsSection = styled.section`
     justify-content: center;
     width: 42px;
     height: 42px;
-    border-radius: 50%;
+    border-radius: var(--radius-md);
     background: transparent;
     border: 1px solid var(--border-strong);
     color: var(--text);
@@ -108,15 +106,14 @@ const ProjectsSection = styled.section`
     grid-template-columns: 3.5rem 1fr auto;
     gap: 1.5rem;
     align-items: start;
-    padding: 2.1rem 1.25rem;
-    border-bottom: 1px solid var(--border);
-    transition: background 0.3s ease;
+    padding: 1.8rem 2rem;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: border-color 0.25s ease;
   }
 
-  .row:hover {
-    background: linear-gradient(90deg, var(--accent-soft), transparent 70%);
-  }
-
+  
   .num {
     font-family: var(--font-mono);
     font-size: 0.85rem;
@@ -125,10 +122,12 @@ const ProjectsSection = styled.section`
     transition: color 0.3s ease;
   }
 
+  .row:hover { border-color: rgba(255, 107, 74, 0.45); }
   .row:hover .num { color: var(--accent); }
 
   h3 {
-    font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+    font-family: var(--font-heading);
+    font-size: clamp(1.15rem, 2vw, 1.35rem);
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 1.3;
@@ -145,9 +144,8 @@ const ProjectsSection = styled.section`
   }
 
   .stack {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.02em;
+    font-size: 0.8rem;
+    letter-spacing: 0.01em;
     color: var(--text-faint);
   }
 
@@ -162,7 +160,7 @@ const ProjectsSection = styled.section`
     align-items: center;
     gap: 0.4rem;
     padding: 0.45rem 0.9rem;
-    border-radius: 50px;
+    border-radius: var(--radius-md);
     border: 1px solid var(--border-strong);
     font-size: 0.82rem;
     font-weight: 500;
@@ -191,7 +189,7 @@ const ProjectsSection = styled.section`
   .private {
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--text-faint);
     padding-top: 0.5rem;
@@ -199,17 +197,16 @@ const ProjectsSection = styled.section`
   }
 
   @media (max-width: 720px) {
-    .controls { padding: 0 0.25rem; }
+    .controls { padding: 0; }
     .progress { display: none; }
 
     .row {
       grid-template-columns: 2.4rem 1fr;
       gap: 0.4rem 1rem;
-      padding: 1.8rem 0.25rem;
+      padding: 1.4rem;
     }
 
-    .row:hover { background: none; }
-
+    
     .links, .private {
       grid-column: 2;
       margin-top: 0.4rem;
@@ -337,8 +334,8 @@ const ProjectsList = () => {
   const last = Math.min(first + PER_PAGE - 1, projects.length);
 
   return (
-    <ProjectsSection id="projects">
-      <SectionHeading index="03">Projects</SectionHeading>
+    <Page id="projects">
+    <ProjectsSection>
 
       <div className="pager" ref={pagerRef}>
         {pages.map((group, gi) => (
@@ -376,6 +373,7 @@ const ProjectsList = () => {
         </div>
       </div>
     </ProjectsSection>
+    </Page>
   );
 };
 

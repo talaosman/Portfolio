@@ -1,31 +1,91 @@
 import React, { useState } from "react";
 import styled from "styled-components";
 import { motion } from "framer-motion";
-import { FaPaperPlane } from "react-icons/fa";
-import SectionHeading from "./shared/SectionHeading";
+import { FaPaperPlane, FaEnvelope, FaPhone, FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
+import Page from "./shared/Page";
+import { stagger, fadeUp } from "./shared/motion";
 
-const ContactSection = styled.section`
-  padding: 7rem 1.5rem 8rem;
-  max-width: 640px;
-  margin: 0 auto;
+const Layout = styled(motion.div)`
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 3rem;
+  align-items: start;
 
   .intro {
-    text-align: center;
     color: var(--text-muted);
-    margin-bottom: 2.5rem;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin-bottom: 2.4rem;
+    max-width: 34ch;
+  }
+
+  .methods {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .method {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: border-color 0.25s ease;
+
+    &:hover { border-color: rgba(255, 107, 74, 0.45); }
+
+    .ico {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+    }
+
+    .val {
+      font-size: 0.95rem;
+      color: var(--text);
+      word-break: break-word;
+    }
+  }
+
+  form {
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
   }
 
   form {
     display: flex;
     flex-direction: column;
-    gap: 1.1rem;
+    gap: 1.3rem;
   }
 
   label {
-    font-size: 0.85rem;
+    font-size: 0.72rem;
     font-weight: 500;
-    color: var(--text-muted);
-    margin-bottom: 0.4rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 0.5rem;
     display: block;
   }
 
@@ -34,7 +94,7 @@ const ContactSection = styled.section`
     padding: 0.85rem 1rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-strong);
-    background: var(--surface);
+    background: var(--bg);
     color: var(--text);
     font-size: 0.95rem;
     font-family: var(--font-body);
@@ -48,36 +108,45 @@ const ContactSection = styled.section`
     }
   }
 
-  textarea { resize: vertical; min-height: 120px; }
+  textarea { resize: vertical; min-height: 150px; }
 
   button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    padding: 0.9rem;
-    border: none;
+    padding: 0.9rem 1.4rem;
+    border: 1px solid var(--accent);
     background: var(--accent);
-    color: #08080c;
-    font-weight: 600;
+    color: #fff;
+    font-family: var(--font-heading);
+    font-weight: 500;
     cursor: pointer;
-    border-radius: 50px;
-    font-size: 0.95rem;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border-radius: var(--radius-md);
+    font-size: 0.92rem;
+    transition: background 0.2s ease;
 
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 24px var(--accent-soft);
-    }
+    &:hover { background: #ff8165; border-color: #ff8165; }
   }
 
   .note {
-    text-align: center;
     font-size: 0.8rem;
     color: var(--text-faint);
-    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    gap: 2.8rem;
   }
 `;
+
+const methods = [
+  { label: "Email", value: "talawww@hotmail.com", href: "mailto:talawww@hotmail.com", icon: FaEnvelope },
+  { label: "Phone", value: "+961 78 841 333", href: "tel:+96178841333", icon: FaPhone },
+  { label: "GitHub", value: "github.com/talaosman", href: "https://github.com/talaosman", icon: FaGithub, external: true },
+  { label: "LinkedIn", value: "Tala Osman", href: "https://www.linkedin.com/in/tala-osman-380412368", icon: FaLinkedin, external: true },
+  { label: "Instagram", value: "@talaosman._", href: "https://www.instagram.com/talaosman._", icon: FaInstagram, external: true },
+];
 
 const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -95,67 +164,55 @@ const Contact = () => {
   };
 
   return (
-    <ContactSection id="contact">
-      <SectionHeading index="06">Get In Touch</SectionHeading>
-      <motion.p
-        className="intro"
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.4 }}
-      >
-        Have a role, project, or question in mind? Send a message and it'll
-        open directly in your email client, ready to go.
-      </motion.p>
+    <Page id="contact">
+      <Layout variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }}>
+        <motion.div variants={fadeUp}>
+          <p className="intro">
+            Have a role, project, or question in mind? Send a message and it'll
+            open directly in your email client, ready to go.
+          </p>
+          <ul className="methods">
+            {methods.map((m) => (
+              <li key={m.label}>
+                <a
+                  className="method"
+                  href={m.href}
+                  {...(m.external ? { target: "_blank", rel: "noreferrer" } : {})}
+                >
+                  <span className="ico"><m.icon /></span>
+                  <span className="txt">
+                    <small>{m.label}</small>
+                    <span className="val">{m.value}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </motion.div>
 
-      <motion.form
-        onSubmit={handleSubmit}
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.4, delay: 0.1 }}
-      >
-        <div>
-          <label htmlFor="name">Name</label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            placeholder="Your name"
-            value={form.name}
-            onChange={handleChange}
-            required
-          />
-        </div>
-        <div>
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            placeholder="you@example.com"
-            value={form.email}
-            onChange={handleChange}
-            required
-          />
-        </div>
-        <div>
-          <label htmlFor="message">Message</label>
-          <textarea
-            id="message"
-            name="message"
-            placeholder="What would you like to talk about?"
-            value={form.message}
-            onChange={handleChange}
-            required
-          />
-        </div>
-        <button type="submit">
-          <FaPaperPlane /> Send Message
-        </button>
-        <p className="note">Opens your default email app — no data is stored.</p>
-      </motion.form>
-    </ContactSection>
+        <motion.form onSubmit={handleSubmit} variants={fadeUp}>
+          <div>
+            <label htmlFor="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name"
+              value={form.name} onChange={handleChange} required />
+          </div>
+          <div>
+            <label htmlFor="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com"
+              value={form.email} onChange={handleChange} required />
+          </div>
+          <div>
+            <label htmlFor="message">Message</label>
+            <textarea id="message" name="message" placeholder="What would you like to talk about?"
+              value={form.message} onChange={handleChange} required />
+          </div>
+          <button type="submit">
+            <FaPaperPlane /> Send Message
+          </button>
+          <p className="note">Opens your default email app — no data is stored.</p>
+        </motion.form>
+      </Layout>
+    </Page>
   );
 };
 
