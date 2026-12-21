@@ -1,10 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 import { motion } from "framer-motion";
-import { FaDownload } from "react-icons/fa";
-import cvFile from "../assets/Tala-Osman-CV.pdf";
 import Page from "./shared/Page";
-import { PrimaryButton, GhostButton } from "./shared/Button";
 import { stagger, fadeUp } from "./shared/motion";
 
 const Body = styled(motion.div)`
@@ -81,7 +78,6 @@ const Body = styled(motion.div)`
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
-    margin-bottom: 2.4rem;
   }
 
   .languages li {
@@ -106,8 +102,6 @@ const Body = styled(motion.div)`
       color: var(--accent);
     }
   }
-
-  .cta-row { display: flex; flex-wrap: wrap; gap: 1rem; }
 
   @media (max-width: 860px) {
     grid-template-columns: 1fr;
@@ -156,13 +150,6 @@ const About = () => (
             </li>
           ))}
         </ul>
-
-        <div className="cta-row">
-          <PrimaryButton href="#contact">Get In Touch</PrimaryButton>
-          <GhostButton href={cvFile} download="Tala-Osman-Resume.pdf">
-            <FaDownload /> Download CV
-          </GhostButton>
-        </div>
       </motion.div>
     </Body>
   </Page>
